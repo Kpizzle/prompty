@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "prompty",
+    "version": "1.0",
+    "description": "Save and paste prompts into AI chat interfaces",
+    "permissions": [
+        "storage",
+        "scripting",
+        "activeTab",
+        "tabs"
+    ],
+    "action": {
+        "default_popup": "src/popup/index.html",
+        "default_icon": "icon.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://chat.openai.com/*",
+                "https://chatgpt.com/*",
+                "https://claude.ai/*",
+                "https://console.anthropic.com/*",
+                "https://bard.google.com/*",
+                "https://gemini.google.com/*",
+                "https://poe.com/*",
+                "https://you.com/*",
+                "https://perplexity.ai/*",
+                "https://character.ai/*",
+                "https://huggingface.co/chat/*",
+                "https://*.openai.com/*",
+                "https://*.anthropic.com/*",
+                "*://localhost:*/*",
+                "*://127.0.0.1:*/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ]
+}
